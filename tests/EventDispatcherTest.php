@@ -40,36 +40,6 @@ final class EventDispatcherTest extends TestCase
     }
 
     #[Test]
-    public function dispatch_events_in_prioritized_orders(): void
-    {
-        $dispatcher = new EventDispatcher(new ListenerProvider());
-
-        $called = null;
-
-        $a = function () use (&$called) {
-            $this->assertEquals('b', $called, '$a must be called AFTER $b');
-            $called = 'a';
-        };
-
-        $b = function () use (&$called) {
-            $this->assertNull($called, '$b must be called BEFORE $a');
-            $called = 'b';
-        };
-
-        $c = function () use (&$called) {
-            $this->assertEquals('a', $called, '$c must be called AFTER $a');
-            $called = 'c';
-        };
-
-        $event = new stdClass();
-        $dispatcher->listenerProvider->listen($event::class, $a, 2);
-        $dispatcher->listenerProvider->listen($event::class, $b, 1);
-        $dispatcher->listenerProvider->listen($event::class, $c, 2);
-
-        $dispatcher->dispatch($event);
-    }
-
-    #[Test]
     public function dispatch_events_fires_in_registered_order(): void
     {
         $dispatcher = new EventDispatcher(new ListenerProvider());

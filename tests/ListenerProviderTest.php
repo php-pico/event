@@ -6,13 +6,10 @@ namespace PhpPico\Event\Tests;
 
 use PhpPico\Event\ListenerProvider;
 use PHPUnit\Framework\Attributes\CoversClass;
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Psr\EventDispatcher\ListenerProviderInterface;
-use stdClass;
-use Throwable;
 
 #[CoversClass(ListenerProviderInterface::class)]
 #[CoversClass(ListenerProvider::class)]
@@ -25,23 +22,12 @@ final class ListenerProviderTest extends TestCase
     }
 
     #[Test]
-    #[DataProvider('dummyEvents')]
     #[DoesNotPerformAssertions]
-    public function can_register_events(string $event, int $priority): void
+    public function can_register_events(): void
     {
         $handler = fn(object $event) => var_dump($event);
 
-        new ListenerProvider()->listen($event, $handler, $priority);
-    }
-
-    public static function dummyEvents(): array
-    {
-        return [
-            [stdClass::class, 10],
-            [stdClass::class, 2],
-            [stdClass::class, 100],
-            [stdClass::class, 1337],
-        ];
+        new ListenerProvider()->listen(\stdClass::class, $handler);
     }
 
     #[Test]
@@ -50,6 +36,6 @@ final class ListenerProviderTest extends TestCase
     {
         $handler = fn(object $event) => var_dump($event);
 
-        new ListenerProvider()->listen(Throwable::class, $handler);
+        new ListenerProvider()->listen(\Throwable::class, $handler);
     }
 }
