@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace PhpPico\Event\Tests;
 
-use Override;
+use PhpPico\Event\AbstractStoppableEvent;
 use PhpPico\Event\EventDispatcher;
 use PhpPico\Event\ListenerProvider;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -124,26 +124,7 @@ final class EventDispatcherTest extends TestCase
     {
         $dispatcher = new EventDispatcher(new ListenerProvider());
 
-        $event = new class implements StoppableEventInterface, \Stringable {
-            protected bool $stopped = false;
-
-            public function stop(): void
-            {
-                $this->stopped = true;
-            }
-
-            #[Override]
-            public function isPropagationStopped(): bool
-            {
-                return $this->stopped;
-            }
-
-            #[Override]
-            public function __toString(): string
-            {
-                return 'StoppableEvent';
-            }
-        };
+        $event = new class extends AbstractStoppableEvent {};
 
         $lastListenerInvoked = null;
         $a = function (StoppableEventInterface $event) use (&$lastListenerInvoked): void {
