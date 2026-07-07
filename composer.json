@@ -1,6 +1,6 @@
 {
     "name"        : "php-pico/event",
-    "description" : "A PSR-14 Event Dispather package.",
+    "description" : "A PSR-14 Event Dispatcher package.",
     "type"        : "library",
     "license"     : "MIT",
     "minimum-stability": "stable",
